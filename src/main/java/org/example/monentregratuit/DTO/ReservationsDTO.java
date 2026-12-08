@@ -18,6 +18,7 @@ public class ReservationsDTO {
     private String trancheAge;
     private AgeCategory ageCategory;
     private java.util.List<String> interests;
+    private String vipProjectDescription;
     private String selectedDate;
     private String selectedTime;
     private String recaptchaToken;

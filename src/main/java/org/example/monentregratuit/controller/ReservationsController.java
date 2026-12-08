@@ -206,10 +206,10 @@ public class ReservationsController {
         List<Reservations> reservations = reservationService.getAllReservations();
         
         StringBuilder csv = new StringBuilder();
-        csv.append("ID,Name,Email,Phone,IP Address,City,Interests,Age Category,Selected Date,Selected Time,Status,Created At,Reservation Date,Foire ID,Foire Name\n");
+        csv.append("ID,Name,Email,Phone,IP Address,City,Interests,VIP Project,Age Category,Selected Date,Selected Time,Status,Created At,Reservation Date,Foire ID,Foire Name\n");
         
         for (Reservations r : reservations) {
-            csv.append(String.format("%d,\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",%d,\"%s\"\n",
+            csv.append(String.format("%d,\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",\"%s\",%d,\"%s\"\n",
                 r.getId(),
                 r.getName() != null ? r.getName().replace("\"", "\"\"") : "",
                 r.getEmail() != null ? r.getEmail().replace("\"", "\"\"") : "",
@@ -217,6 +217,7 @@ public class ReservationsController {
                 r.getIpAddress() != null ? r.getIpAddress().replace("\"", "\"\"") : "",
                 r.getCity() != null ? r.getCity().replace("\"", "\"\"") : "",
                 formatInterestsForCsv(r.getInterests()),
+                r.getVipProjectDescription() != null ? r.getVipProjectDescription().replace("\"", "\"\"") : "",
                 r.getAgeCategory() != null ? r.getAgeCategory().toString() : "",
                 r.getSelectedDate() != null ? r.getSelectedDate() : "NULL",
                 r.getSelectedTime() != null ? r.getSelectedTime() : "NULL",
@@ -326,6 +327,14 @@ public class ReservationsController {
             labels.put("artisanat_monde_decoration", "Artisanat du monde & Décoration");
             labels.put("village_international_culture", "Village International & Culture");
             labels.put("visite_generale_ambiance_foire", "Visite générale & Ambiance foire");
+            labels.put("construction_gros_oeuvre", "Construction & Gros œuvre");
+            labels.put("renovation_toiture", "Rénovation & Toiture");
+            labels.put("chassis_isolation", "Châssis & Isolation");
+            labels.put("energie_solaire_chauffage", "Énergie solaire & Chauffage");
+            labels.put("cuisine_amenagement_interieur", "Cuisine & Aménagement intérieur");
+            labels.put("jardin_exterieur", "Jardin & Extérieur");
+            labels.put("aides_primes_renovation", "Aides & Primes rénovation");
+            labels.put("inspiration_decouverte", "Inspiration & Découverte");
             
             StringBuilder result = new StringBuilder();
             for (int i = 0; i < interests.length; i++) {

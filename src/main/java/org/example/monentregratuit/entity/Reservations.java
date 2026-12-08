@@ -41,6 +41,10 @@ public class Reservations {
     @Column(name = "interests", columnDefinition = "TEXT")
     private String interests; // JSON array of user interests (nullable for backward compatibility)
 
+    // Optional free-text description of the visitor's project for a VIP appointment on the stand.
+    @Column(name = "vip_project_description", columnDefinition = "TEXT")
+    private String vipProjectDescription;
+
     // Nullable so reservations created before consent tracking remain distinguishable as unknown.
     @Column(name = "phone_contact_consent")
     private Boolean phoneContactConsent;

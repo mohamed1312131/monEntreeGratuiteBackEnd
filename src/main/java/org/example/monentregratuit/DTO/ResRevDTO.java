@@ -19,6 +19,7 @@ public class ResRevDTO {
     private String phone;
     private String ipAddress;
     private String interests;
+    private String vipProjectDescription;
     private Boolean phoneContactConsent;
     private Boolean partnerDataSharingConsent;
     private Boolean marketingConsent;

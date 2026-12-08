@@ -24,6 +24,7 @@ import java.util.stream.IntStream;
 public class ReservationService {
 
     private static final String TERMS_VERSION = "2026-08-12";
+    static final int VIP_PROJECT_DESCRIPTION_MAX_LENGTH = 1000;
     private static final String PRIVACY_POLICY_VERSION = "2026-08-11";
 
     private final ReservationsRepository reservationRepository;
@@ -135,6 +136,8 @@ public class ReservationService {
             }
         }
 
+        reservation.setVipProjectDescription(normalizeVipProjectDescription(reservationDTO.getVipProjectDescription()));
+
         reservation.setPhoneContactConsent(reservationDTO.getPhoneContactConsent());
         reservation.setPartnerDataSharingConsent(reservationDTO.getPartnerDataSharingConsent());
         reservation.setMarketingConsent(reservationDTO.getMarketingConsent());
@@ -157,6 +160,21 @@ public class ReservationService {
         }
 
         return savedReservation;
+    }
+
+    /**
+     * The VIP appointment request is optional: blank input is stored as null,
+     * and overly long input is rejected rather than silently truncated.
+     */
+    static String normalizeVipProjectDescription(String raw) {
+        if (raw == null) return null;
+        String trimmed = raw.trim();
+        if (trimmed.isEmpty()) return null;
+        if (trimmed.length() > VIP_PROJECT_DESCRIPTION_MAX_LENGTH) {
+            throw new IllegalArgumentException("La description de votre projet ne doit pas dépasser "
+                    + VIP_PROJECT_DESCRIPTION_MAX_LENGTH + " caractères");
+        }
+        return trimmed;
     }
 
     /**
@@ -232,6 +250,7 @@ public class ReservationService {
         dto.setPhone(reservation.getPhone());
         dto.setIpAddress(reservation.getIpAddress());
         dto.setInterests(reservation.getInterests());
+        dto.setVipProjectDescription(reservation.getVipProjectDescription());
         dto.setPhoneContactConsent(reservation.getPhoneContactConsent());
         dto.setPartnerDataSharingConsent(reservation.getPartnerDataSharingConsent());
         dto.setMarketingConsent(reservation.getMarketingConsent());
